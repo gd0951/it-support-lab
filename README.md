@@ -94,56 +94,56 @@ A final ping test was sent from VM-1 to the new target. The traffic cleared both
 <summary><b>1. Finding the Printer Software (Click to expand)</b></summary>
 <p>Went to the official HP support website to find the software made exactly for this printer model: the HP DeskJet 2800e All-in-One series.</p>
 
-![01_oem_landing_page](Image-1.png)
+![01_oem_landing_page](screenshots/Image-1.png)
 </details>
 
 <details>
 <summary><b>2. Checking the Operating System (Click to expand)</b></summary>
 <p>Confirmed that the computer was running Windows 11 so that the correct version of the software would be downloaded.</p>
 
-![02_os_detection](Image-2.png)
+![02_os_detection](screenshots/Image-2.png)
 </details>
 
 <details>
 <summary><b>3. Starting the Setup App (Click to expand)</b></summary>
 <p>Opened the downloaded "HP Easy Start" installer app on the computer to begin setting up the printer connection.</p>
 
-![03_setup_launch](Image-3.png)
+![03_setup_launch](screenshots/Image-3.png)
 </details>
 
 <details>
 <summary><b>4. Finding the Printer over Wi-Fi (Click to expand)</b></summary>
 <p>The setup app scanned the local wireless network and successfully found the active HP DeskJet 2800 series printer.</p>
 
-![04_device_found](Image-4.png)
+![04_device_found](screenshots/Image-4.png)
 </details>
 
 <details>
 <summary><b>5. Entering the Security PIN (Click to expand)</b></summary>
 <p>To safely connect, retrieved the secret security PIN from a label inside the printer's physical ink cartridge door and typed it into the app.</p>
 
-![05_hardware_pin_auth](Image-5.png)
+![05_hardware_pin_auth](screenshots/Image-5.png)
 </details>
 
 <details>
 <summary><b>6. Choosing the Recommended Driver (Click to expand)</b></summary>
 <p>Selected the recommended "HP Smart" package option to ensure the computer got all the necessary tools and drivers it needed to print.</p>
 
-![06_driver_framework_selection](Image-6.png)
+![06_driver_framework_selection](screenshots/Image-6.png)
 </details>
 
 <details>
 <summary><b>7. Verification and Test Print (Click to expand)</b></summary>
 <p><b>Activation Phase:</b> Opened the HP Smart app dashboard, which showed a green checkmark confirming the printer is online and active. Ran a test print successfully.</p>
 
-![07_fully_activated_status](Image-7.png)
+![07_fully_activated_status](screenshots/Image-7.png)
 </details>
 
 <details>
 <summary><b>8. Closing the Help Desk Ticket (Click to expand)</b></summary>
 <p>Went back into Jira Service Management, left a final note for the user explaining that the drivers were reinstalled, and changed the ticket status to Resolved.</p>
 
-![08_jira_ticket_closure](Image-8.png)
+![08_jira_ticket_closure](screenshots/Image-8.png)
 </details>
 
 ---
@@ -151,3 +151,4 @@ A final ping test was sent from VM-1 to the new target. The traffic cleared both
 ### 🧠 Key Learnings
 * **Physical Security Checks:** Modern network printers use a physical safety PIN to prove you are actually standing next to the machine. This stops random people on the network from connecting to it.
 * **App vs. Connection:** Fixing a printer often takes two parts: using a temporary tool (HP Easy Start) to find and unlock the printer on the network, and a permanent app (HP Smart) for day-to-day use.
+
