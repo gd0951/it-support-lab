@@ -1,7 +1,10 @@
 # Gurtaj Deol - IT Support Lab
 
-Simulated IT support environment using **Active Directory**, **Jira Ticketing**, and **Azure Cloud Networking**.
+Simulated IT support environment using **Active Directory**, **Jira Ticketing**, **Azure Cloud Networking**, and **Device Troubleshooting**.
 
+This lab demonstrates how I receive, troubleshoot, and resolve real-world user tickets from start to finish.
+
+---
 ---
 
 ## Scenario 1 – Sarah Jenkins (Account Disabled)
