@@ -20,7 +20,7 @@ This lab demonstrates how I receive, troubleshoot, and resolve real-world user t
 ## Scenario 2 – Daniel Carter (Password Reset)
 **Issue:** User unable to log in due to password issues.  
 **Investigation:** Accessed Active Directory, located the user account.  
-**Resolution:** Performed password reset and confirmed access.
+**Resolution:** Performed password reset and confirmed access.  
 **Security note:** Identity verified (simulated) before the reset. The temporary password was shared through a secure channel, not written in the ticket, and the user must change it at next logon.
 
 **Evidence:**  
@@ -31,8 +31,8 @@ This lab demonstrates how I receive, troubleshoot, and resolve real-world user t
 ---
 
 ## Scenario 3 – Emma Singh (Account Related)
-**Issue:** User unable to log in (reported as locked out after multiple attempts).
-**Investigation:** Accessed Active Directory, located the user account and checked its status. The account was disabled.
+**Issue:** User unable to log in (reported as locked out after multiple attempts).  
+**Investigation:** Accessed Active Directory, located the user account and checked its status. The account was disabled.  
 **Resolution:** Re-enabled the account in Active Directory and confirmed login access.
 
 **Evidence:**  
