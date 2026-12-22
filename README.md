@@ -15,9 +15,11 @@ This lab demonstrates how I receive, troubleshoot, and resolve real-world user t
 | 3 | Account disabled (Emma Singh) | Active Directory, Jira | Account re-enabled and login confirmed |
 | 4 | Azure VMs could not ping each other | Azure VNets, Windows Firewall | Overlapping IP ranges fixed, ICMP firewall rule enabled |
 | 5 | Printer offline (Sarah Patel) | HP Easy Start, HP Smart, Jira | Drivers installed, test print passed, ticket resolved |
+| 6 | Password reset (Daniel Carter, cloud) | Microsoft Entra ID | Test users and group created, admin password reset confirmed in audit log |
 
 ## Skills demonstrated
 
+- Microsoft Entra ID (cloud) user administration: creating users and groups, admin password resets and checking audit logs
 - Active Directory user administration: enabling accounts and resetting passwords
 - Service desk ticket handling in Jira Service Management: customer replies, internal notes and resolving tickets
 - Basic Azure networking: virtual networks, IP address ranges, the VNet peering overlap error and VM deployment
@@ -182,3 +184,19 @@ A final ping test was run after the Windows Firewall rule was enabled. It return
 * **Physical Security Checks:** Modern network printers use a physical safety PIN to prove you are actually standing next to the machine. This stops random people on the network from connecting to it.
 * **App vs. Connection:** Fixing a printer often takes two parts: using a temporary tool (HP Easy Start) to find and unlock the printer on the network, and a permanent app (HP Smart) for day-to-day use.
 
+
+---
+
+## Scenario 6 – Daniel Carter (Microsoft Entra ID Password Reset)
+**Issue:** User unable to sign in after forgetting his password (simulated).  
+**Investigation:** Opened the Microsoft Entra admin center, located the user account and confirmed it was enabled and a member of the Helpdesk-Lab-Users group.  
+**Resolution:** Reset the password as an admin. A temporary password was generated and the user must change it at next sign-in. The audit log confirms the reset completed successfully.  
+**Security note:** The temporary password was not written in the ticket or shown in the screenshots. Security Defaults was already enabled for the tenant (checked, not configured), which requires MFA registration.  
+**Scope:** The test users and group were created in a free Entra ID tenant. The test user did not sign in, so the first sign-in password change was not tested.
+
+**Evidence:**  
+![Entra users](screenshots/entra-users.png)  
+![Helpdesk-Lab-Users group](screenshots/entra-group-members.png)  
+![Reset password panel](screenshots/entra-reset-password.png)  
+![Audit log showing the reset](screenshots/entra-audit-log.png)  
+![Security defaults enabled](screenshots/entra-security-defaults.png)
