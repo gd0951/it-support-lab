@@ -4,6 +4,27 @@ Simulated IT support environment using **Active Directory**, **Jira Ticketing**,
 
 This lab demonstrates how I receive, troubleshoot, and resolve real-world user tickets from start to finish.
 
+**Looking for:** 1st line IT support / service desk roles in London.
+
+## Summary of scenarios
+
+| # | Scenario | Tools | Outcome |
+|---|----------|-------|---------|
+| 1 | Account disabled (Sarah Jenkins) | Active Directory, Jira | Account re-enabled and login confirmed |
+| 2 | Password reset (Daniel Carter) | Active Directory, Jira | Password reset, user must change it at next logon |
+| 3 | Account disabled (Emma Singh) | Active Directory, Jira | Account re-enabled and login confirmed |
+| 4 | Azure VMs could not ping each other | Azure VNets, Windows Firewall | Overlapping IP ranges fixed, ICMP firewall rule enabled |
+| 5 | Printer offline (Sarah Patel) | HP Easy Start, HP Smart, Jira | Drivers installed, test print passed, ticket resolved |
+
+## Skills demonstrated
+
+- Active Directory user administration: enabling accounts and resetting passwords
+- Service desk ticket handling in Jira Service Management: customer replies, internal notes and resolving tickets
+- Basic Azure networking: virtual networks, IP address ranges, the VNet peering overlap error and VM deployment
+- Windows Firewall: enabling a specific ICMP rule instead of turning the firewall off
+- Windows 11 device troubleshooting: printer drivers and setup using the manufacturer tools
+- Clear written documentation with screenshot evidence for every scenario
+
 ---
 ---
 
@@ -31,7 +52,7 @@ This lab demonstrates how I receive, troubleshoot, and resolve real-world user t
 
 ---
 
-## Scenario 3 – Emma Singh (Account Related)
+## Scenario 3 – Emma Singh (Account Disabled)
 **Issue:** User unable to log in (reported as locked out after multiple attempts).  
 **Investigation:** Accessed Active Directory, located the user account and checked its status. The account was disabled.  
 **Resolution:** Re-enabled the account in Active Directory and confirmed login access.
