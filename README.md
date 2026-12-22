@@ -9,7 +9,8 @@ This lab demonstrates how I receive, troubleshoot, and resolve real-world user t
 
 ## Scenario 1 – Sarah Jenkins (Account Disabled)
 **Issue:** User unable to log in due to account being disabled.  
-**Resolution:** Re-enabled the user account and verified login access.
+**Resolution:** Re-enabled the user account and verified login access.  
+**Note:** The Active Directory display name in the evidence screenshot appears as "Sarah SJ. Jacobs". It is the same account as Sarah Jenkins in the ticket.
 
 **Evidence:**  
 ![Sarah Jenkins AD Enabled](screenshots/Sarah%20Jenkins%20AD%20account%20enabled.png)  
@@ -77,7 +78,7 @@ The rule for **File and Printer Sharing (Echo Request - ICMPv4-In)** was turned 
 ![05_windows_firewall_rule_adjustment](screenshots/vm2-re-enable%20ICMP.png)
 
 #### 4. Final Testing and Proof
-A final ping test was sent from VM-1 to the new target. The traffic cleared both the Azure network layer and the internal Windows Firewall successfully, showing a perfect connection with 0% packet loss.
+A final ping test was run after the Windows Firewall rule was enabled. It returned replies with 0% packet loss, confirming that ICMP echo requests are no longer blocked by the Windows Firewall. The screenshot shows the test run from the VM-1 session.
 
 ![06_successful_ping_reply](screenshots/vm1-ping-local-ip-success.png)
 
