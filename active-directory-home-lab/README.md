@@ -1,5 +1,7 @@
 # Active Directory Home Lab
 
+[Back to the main IT support lab](../README.md)
+
 A small Windows domain built from scratch in VirtualBox: a Windows Server 2022 domain controller, a Windows 11 client joined to the domain, users and groups, permission-controlled file shares, and Group Policy that maps network drives by group membership.
 
 I built this to get hands-on practice with the things an IT helpdesk deals with every day: user accounts, group membership, access permissions, and "why can't I open this folder?" problems.
@@ -42,83 +44,161 @@ I built this to get hands-on practice with the things an IT helpdesk deals with 
 | Sam Taylor | Sales | `\\DC01\Sales` |
 | Alex Hunter | HR | `\\DC01\HR` |
 
+Key screenshots are shown below. Routine ones (installers, VM settings) are in the collapsible "More screenshots" sections.
+
 ---
 
 ## Part 1: Build the domain controller
 
-**1. Create the VM and attach the Windows Server ISO**
+**1. Create the VM and install Windows Server 2022 (Desktop Experience).** I created `DC01` in VirtualBox, attached the evaluation ISO and installed onto the virtual disk.
 
-![DC01 in VirtualBox Manager](images/01-virtualbox-dc01-vm-created.png)
-![Attaching the Windows Server ISO](images/02-dc01-attach-windows-server-iso.png)
+<details>
+<summary>More screenshots: VM and Windows Server install</summary>
 
-**2. Install Windows Server 2022 (Desktop Experience)**
+<br>
 
-![Windows Server setup](images/03-windows-server-setup-start.png)
-![Desktop Experience selected](images/04-windows-server-desktop-experience.png)
-![Custom installation](images/05-windows-server-installation-type.png)
-![Install location](images/06-windows-server-install-location.png)
+<img src="01-virtualbox-dc01-vm-created.png" width="620" alt="DC01 in VirtualBox Manager">
+<br><br>
+<img src="02-dc01-attach-windows-server-iso.png" width="620" alt="Attaching the Windows Server ISO">
+<br><br>
+<img src="03-windows-server-setup-start.png" width="620" alt="Windows Server setup start">
+<br><br>
+<img src="04-windows-server-desktop-experience.png" width="620" alt="Desktop Experience selected">
+<br><br>
+<img src="05-windows-server-installation-type.png" width="620" alt="Custom installation type">
+<br><br>
+<img src="06-windows-server-install-location.png" width="620" alt="Install location">
 
-**3. Give the server a fixed IP address.** A domain controller must not change address, so I set it by hand: `192.168.10.10`, subnet `255.255.255.0`, DNS pointing at itself. The NAT adapter was left on automatic.
+</details>
 
-![ipconfig before](images/07-dc01-ipconfig-before-static-ip.png)
-![Static IP settings](images/08-dc01-static-ip-settings.png)
-![ipconfig after](images/09-dc01-ipconfig-after-static-ip.png)
+**2. Give the server a fixed IP address.** A domain controller must not change address, so I set it by hand: `192.168.10.10`, subnet `255.255.255.0`, DNS pointing at itself. The NAT adapter was left on automatic.
 
-**4. Install Active Directory Domain Services**
+<img src="08-dc01-static-ip-settings.png" width="620" alt="Static IP settings on DC01">
 
-![Add AD DS role](images/10-dc01-add-ad-ds-role.png)
-![AD DS installed](images/11-dc01-ad-ds-installation-succeeded.png)
+<img src="09-dc01-ipconfig-after-static-ip.png" width="620" alt="ipconfig after setting the static IP">
 
-**5. Promote the server to a domain controller** for a new forest, `lab.local`, with DNS and Global Catalog enabled.
+<details>
+<summary>More screenshots: ipconfig before the change</summary>
 
-![Domain controller options](images/12-dc01-domain-controller-options.png)
-![Prerequisites check passed](images/13-dc01-prerequisites-check-passed.png)
-![AD DS and DNS in Server Manager](images/14-dc01-server-manager-ad-ds-dns.png)
+<br>
+
+<img src="07-dc01-ipconfig-before-static-ip.png" width="620" alt="ipconfig before the static IP">
+
+</details>
+
+**3. Install Active Directory Domain Services (AD DS)** from Server Manager.
+
+<img src="11-dc01-ad-ds-installation-succeeded.png" width="620" alt="AD DS installation succeeded">
+
+<details>
+<summary>More screenshots: adding the role</summary>
+
+<br>
+
+<img src="10-dc01-add-ad-ds-role.png" width="620" alt="Adding the AD DS role">
+
+</details>
+
+**4. Promote the server to a domain controller** for a new forest, `lab.local`, with the DNS server and Global Catalog options ticked.
+
+<img src="12-dc01-domain-controller-options.png" width="620" alt="Domain controller options">
+
+<img src="14-dc01-server-manager-ad-ds-dns.png" width="620" alt="AD DS and DNS showing in Server Manager">
+
+<details>
+<summary>More screenshots: prerequisites check</summary>
+
+<br>
+
+<img src="13-dc01-prerequisites-check-passed.png" width="620" alt="Prerequisites check passed">
+
+</details>
 
 ---
 
 ## Part 2: Users, groups and shares
 
-**6. Create an OU, users and groups** in Active Directory Users and Computers.
+**5. Create an OU, users and groups** in Active Directory Users and Computers: the `Staff` OU, users Priya Shah, Sam Taylor and Alex Hunter, and groups `Sales` (Priya, Sam) and `HR` (Alex).
 
-![ADUC](images/15-dc01-active-directory-users-and-computers.png)
-![Users created in the Staff OU](images/16-dc01-staff-ou-users-created.png)
-![Users and groups in Staff](images/17-dc01-staff-ou-users-and-groups.png)
-![Sales members](images/18-dc01-sales-group-members.png)
-![HR members](images/19-dc01-hr-group-members.png)
+<img src="17-dc01-staff-ou-users-and-groups.png" width="620" alt="Users and groups in the Staff OU">
 
-**7. Create the shared folders** `C:\Shares\Sales` and `C:\Shares\HR`.
+<img src="18-dc01-sales-group-members.png" width="620" alt="Sales group members">
 
-![Shares folder](images/20-dc01-shares-folders-created.png)
+<img src="19-dc01-hr-group-members.png" width="620" alt="HR group members">
 
-**8. Set permissions on each share.** Two layers apply, and the stricter one wins:
+*This HR screenshot was taken before the server froze and was reset. When I tested the shares later, Alex was no longer in the group, so I added him again (see the problems table below).*
+
+<details>
+<summary>More screenshots: Active Directory Users and Computers</summary>
+
+<br>
+
+<img src="15-dc01-active-directory-users-and-computers.png" width="620" alt="Active Directory Users and Computers">
+<br><br>
+<img src="16-dc01-staff-ou-users-created.png" width="620" alt="Users created in the Staff OU">
+
+</details>
+
+**6. Create the shared folders** `C:\Shares\Sales` and `C:\Shares\HR`.
+
+<details>
+<summary>More screenshots: the folders</summary>
+
+<br>
+
+<img src="20-dc01-shares-folders-created.png" width="620" alt="The Shares folder with HR and Sales">
+
+</details>
+
+**7. Set permissions on each share.** Two layers apply, and the stricter one wins:
 - **Share permissions:** `Everyone` removed, only the matching group added with Full Control.
 - **NTFS (Security tab) permissions:** only the matching group added with Modify.
 
-![Sales share permissions](images/21-dc01-sales-share-permissions.png)
-![HR share permissions](images/22-dc01-hr-share-permissions.png)
-![Sales NTFS permissions](images/23-dc01-sales-folder-ntfs-security.png)
-![HR NTFS permissions](images/24-dc01-hr-folder-ntfs-security.png)
+<img src="21-dc01-sales-share-permissions.png" width="620" alt="Sales share permissions">
+
+<img src="22-dc01-hr-share-permissions.png" width="620" alt="HR share permissions">
+
+<img src="23-dc01-sales-folder-ntfs-security.png" width="620" alt="Sales NTFS permissions">
+
+<img src="24-dc01-hr-folder-ntfs-security.png" width="620" alt="HR NTFS permissions">
 
 ---
 
 ## Part 3: Windows 11 client and domain join
 
-**9. Create the Windows 11 VM** with the same two adapters (`labnet` and NAT), then install Windows 11 Enterprise (evaluation).
+**8. Create the Windows 11 VM** (`WIN11-01`) with the same two adapters: Adapter 1 on `labnet` and Adapter 2 on NAT. Then install Windows 11 Enterprise (evaluation).
 
-![WIN11-01 system settings](images/25-win11-01-vm-system-settings.png)
-![Adapter 1: labnet](images/26-win11-01-network-adapter1-labnet.png)
-![Adapter 2: NAT](images/27-win11-01-network-adapter2-nat.png)
-![Windows 11 setup](images/28-win11-01-setup-ready-to-install.png)
+<img src="26-win11-01-network-adapter1-labnet.png" width="620" alt="WIN11-01 adapter 1 on the labnet internal network">
 
-**10. Set the client's lab adapter** to `192.168.10.20/24` with DNS `192.168.10.10`. Two network adapters means two connections, so I identified the lab one by its MAC address and left the NAT one alone.
+<details>
+<summary>More screenshots: Windows 11 VM settings and setup</summary>
 
-![Lab adapter status](images/29-win11-01-labnet-adapter-status.png)
+<br>
 
-**11. Test connectivity to DC01, then join the domain**
+<img src="25-win11-01-vm-system-settings.png" width="620" alt="WIN11-01 system settings">
+<br><br>
+<img src="27-win11-01-network-adapter2-nat.png" width="620" alt="WIN11-01 adapter 2 on NAT">
+<br><br>
+<img src="28-win11-01-setup-ready-to-install.png" width="620" alt="Windows 11 setup ready to install">
 
-![Ping DC01](images/30-win11-01-ping-dc01-success.png)
-![Welcome to lab.local](images/31-win11-01-welcome-to-lab-local-domain.png)
+</details>
+
+**9. Set the client's lab adapter** to `192.168.10.20/24` with DNS `192.168.10.10`. Two network adapters means two connections, so I identified the lab one by its MAC address and left the NAT one alone.
+
+<details>
+<summary>More screenshots: the lab adapter</summary>
+
+<br>
+
+<img src="29-win11-01-labnet-adapter-status.png" width="620" alt="WIN11-01 lab adapter status">
+
+</details>
+
+**10. Test connectivity to DC01, then join the domain.**
+
+<img src="30-win11-01-ping-dc01-success.png" width="620" alt="Ping to DC01 succeeds">
+
+<img src="31-win11-01-welcome-to-lab-local-domain.png" width="620" alt="Welcome to the lab.local domain">
 
 ---
 
@@ -131,11 +211,15 @@ I signed in to the client as a Sales user and an HR user, and tried both shares 
 | Sam Taylor (Sales) | Opens, can create files | Access denied |
 | Alex Hunter (HR) | Access denied | Opens, can create files |
 
-![Sam opens Sales](images/32-sam-opens-sales-share.png)
-![Sam creates a file in Sales](images/33-sam-creates-file-in-sales.png)
-![Sam denied on HR](images/34-sam-denied-hr-share.png)
-![Alex creates a file in HR](images/35-alex-creates-file-in-hr.png)
-![Alex denied on Sales](images/36-alex-denied-sales-share.png)
+<img src="32-sam-opens-sales-share.png" width="620" alt="Sam opens the Sales share">
+
+<img src="33-sam-creates-file-in-sales.png" width="620" alt="Sam creates a file in Sales">
+
+<img src="34-sam-denied-hr-share.png" width="620" alt="Sam is denied access to HR">
+
+<img src="35-alex-creates-file-in-hr.png" width="620" alt="Alex creates a file in HR">
+
+<img src="36-alex-denied-sales-share.png" width="620" alt="Alex is denied access to Sales">
 
 ---
 
@@ -145,17 +229,26 @@ I created a GPO called **Map Drives**, linked to the `Staff` OU. It uses Drive M
 - `S:` maps to `\\DC01\Sales` for members of **Sales**
 - `H:` maps to `\\DC01\HR` for members of **HR**
 
-![Group Policy editor](images/37-gpo-map-drives-editor.png)
-![Drive maps for Sales and HR](images/38-gpo-drive-maps-sales-and-hr.png)
+<img src="38-gpo-drive-maps-sales-and-hr.png" width="620" alt="Drive maps for Sales and HR in the GPO">
 
-On the client I ran `gpupdate /force`, signed out and back in. Drive maps apply at login, so the sign-out was needed.
-
-![gpupdate](images/39-win11-01-gpupdate-success.png)
+On the client I ran `gpupdate /force`, then signed out and back in. Drive maps apply at login, so the sign-out was needed.
 
 **Result:** Alex sees only `H:`, and Sam sees only `S:`.
 
-![Alex gets H:](images/40-alex-gets-h-drive.png)
-![Sam gets S:](images/41-sam-gets-s-drive.png)
+<img src="40-alex-gets-h-drive.png" width="620" alt="Alex has the H: drive">
+
+<img src="41-sam-gets-s-drive.png" width="620" alt="Sam has the S: drive">
+
+<details>
+<summary>More screenshots: Group Policy editor and gpupdate</summary>
+
+<br>
+
+<img src="37-gpo-map-drives-editor.png" width="620" alt="Group Policy editor for Map Drives">
+<br><br>
+<img src="39-win11-01-gpupdate-success.png" width="620" alt="gpupdate completed successfully">
+
+</details>
 
 ---
 
