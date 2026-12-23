@@ -4,7 +4,46 @@
 
 A hands-on lab where I work through realistic helpdesk tickets from start to finish: investigate, fix, document and prove it with screenshots. Tools used: **Active Directory, Group Policy, Microsoft Entra ID, Jira Service Management, Azure networking, Windows Firewall and Windows 11 device troubleshooting.**
 
-## At a glance
+## Featured project: Active Directory home lab
+
+**A Windows domain built from scratch in VirtualBox.** A Windows Server 2022 domain controller, a Windows 11 client joined to the domain, users and groups, shared folders locked down by group, and Group Policy that maps drives automatically. I tested it by signing in as different users and documented every step with screenshots.
+
+```mermaid
+flowchart LR
+    subgraph PC["Windows PC running VirtualBox"]
+        DC["DC01<br/>Domain controller for lab.local<br/>Windows Server 2022<br/>192.168.10.10"]
+        CL["WIN11-01<br/>Windows 11 client<br/>192.168.10.20"]
+        LAB(["labnet<br/>private internal network<br/>192.168.10.0/24"])
+        NET(["NAT<br/>internet access"])
+    end
+    DC --- LAB
+    CL --- LAB
+    DC --- NET
+    CL --- NET
+```
+
+| What I built | What I checked |
+|---|---|
+| Domain controller for `lab.local` with Active Directory and DNS (Windows Server 2022) | AD DS and DNS running in Server Manager; the Windows 11 client joined the domain and signed in as domain users |
+| An OU, three users and two groups (Sales and HR) | Group membership in Active Directory Users and Computers |
+| `Sales` and `HR` shared folders with share and NTFS permissions | Sam (Sales) opens Sales and is refused on HR; Alex (HR) is the reverse |
+| Group Policy drive maps | Sam gets `S:` only and Alex gets `H:` only |
+
+**Same user, two shares:** Sam (Sales) can open the Sales share but is refused on HR.
+
+<img src="active-directory-home-lab/32-sam-opens-sales-share.png" width="560" alt="Sam opens the Sales share">
+
+<img src="active-directory-home-lab/34-sam-denied-hr-share.png" width="560" alt="Sam is denied access to the HR share">
+
+**Problems fixed along the way:** VM boot loops, IP and DNS settings, and a user who was missing from a group (group changes only apply after signing out and back in).
+
+**Scope:** evaluation copies of Windows on a private lab network. DHCP is not part of this lab.
+
+**[Read the full write-up: setup steps, 41 screenshots, problems and fixes, and a helpdesk troubleshooting checklist](active-directory-home-lab/README.md)**
+
+---
+
+## Helpdesk tickets at a glance
 
 | # | Ticket | Tools | Result |
 |---|--------|-------|--------|
@@ -14,14 +53,13 @@ A hands-on lab where I work through realistic helpdesk tickets from start to fin
 | [4](#scenario-4-azure-vms-cannot-ping-each-other) | Azure VMs could not ping each other | Azure VNets, Windows Firewall | Overlapping IP ranges fixed, ICMP rule enabled |
 | [5](#scenario-5-printer-offline-sarah-patel) | Printer offline (Sarah Patel) | HP Easy Start, HP Smart, Jira | Drivers installed, test print passed, ticket resolved |
 | [6](#scenario-6-entra-id-password-reset-daniel-carter) | Cloud password reset (Daniel Carter) | Microsoft Entra ID | Users and group created, admin reset confirmed in audit log |
-| [7](#scenario-7-active-directory-home-lab) | Active Directory home lab: build a domain | Windows Server 2022, Active Directory, DNS, Group Policy | Domain built, client joined, share access tested, drive maps applied |
 
 ## Skills shown
 
 | Area | What I did |
 |------|-----------|
 | Active Directory | Enabled disabled accounts and reset passwords (Scenarios 1 to 3) |
-| Windows Server | Built a domain controller with DNS, joined a Windows 11 client to the domain, set up shared folders with share and NTFS permissions, and mapped drives with Group Policy (Scenario 7) |
+| Windows Server | Built a domain controller with DNS, joined a Windows 11 client to the domain, set up shared folders with share and NTFS permissions, and mapped drives with Group Policy ([featured project](#featured-project-active-directory-home-lab)) |
 | Microsoft Entra ID | Created users and a group, did an admin password reset, checked the audit log (Scenario 6) |
 | Ticketing | Handled tickets in Jira Service Management: customer replies, internal notes, resolving tickets (Scenarios 1 to 3 and 5) |
 | Azure networking | Virtual networks, IP address ranges, the VNet peering overlap error, VM deployment (Scenario 4) |
@@ -161,29 +199,6 @@ A hands-on lab where I work through realistic helpdesk tickets from start to fin
 ![Reset password panel](screenshots/entra-reset-password.png)  
 ![Audit log showing the reset](screenshots/entra-audit-log.png)  
 ![Security defaults enabled](screenshots/entra-security-defaults.png)
-
-</details>
-
----
-
-## Scenario 7: Active Directory home lab
-**Goal:** Build a small Windows domain from scratch to practise the access problems a helpdesk sees every day, such as "I can't open this shared folder".  
-**Build:** In VirtualBox, set up a Windows Server 2022 domain controller (`lab.local`) with Active Directory and DNS and joined a Windows 11 client to the domain. Created an OU, three users and two groups (Sales and HR), shared folders with share and NTFS permissions, and a Group Policy that maps a drive for each group.  
-**Testing:** Signed in as a Sales user and an HR user. Each could open their own share and was refused on the other, and Group Policy gave Sales users an `S:` drive and HR users an `H:` drive.  
-**Problem found:** The HR user could not open the HR share because he was no longer in the HR group. I added him again, then signed out and back in so the new membership took effect.  
-**What I learned:** Group membership is read at sign-in, so a user has to sign out and in again after being added to a group. Share and NTFS permissions both apply, and the stricter one wins.  
-**Scope:** Evaluation copies of Windows in a private lab network. DHCP is not part of this lab, and the second Sales user was not tested separately.  
-**Full write-up:** [Active Directory home lab](active-directory-home-lab/README.md) (setup steps, 41 screenshots and a problems table)
-
-<details>
-<summary><b>View evidence</b></summary>
-
-![Sam opens the Sales share](active-directory-home-lab/32-sam-opens-sales-share.png)  
-![Sam denied access to HR](active-directory-home-lab/34-sam-denied-hr-share.png)  
-![Alex denied access to Sales](active-directory-home-lab/36-alex-denied-sales-share.png)  
-![Drive maps in the Group Policy](active-directory-home-lab/38-gpo-drive-maps-sales-and-hr.png)  
-![Alex has the H: drive](active-directory-home-lab/40-alex-gets-h-drive.png)  
-![Sam has the S: drive](active-directory-home-lab/41-sam-gets-s-drive.png)
 
 </details>
 
