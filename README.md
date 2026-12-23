@@ -2,11 +2,27 @@
 
 **1st line IT support / service desk portfolio** | South East London | Looking for 1st line roles in London
 
+**Currently:** IT Buddy volunteer (1st line support) at Bexley Library | CompTIA A+ in progress | Computer Science Foundation Year, 2:1 (University of East London)
+
+**Jump to:** [Featured project](#featured-project-active-directory-home-lab) | [Ticket summary](#helpdesk-tickets-at-a-glance) | [Skills](#skills-shown) | [Scenarios 1 to 6](#scenario-1-account-disabled-sarah-jenkins)
+
 A hands-on lab where I work through realistic helpdesk tickets from start to finish: investigate, fix, document and prove it with screenshots. Tools used: **Active Directory, Group Policy, Microsoft Entra ID, Jira Service Management, Azure networking, Windows Firewall and Windows 11 device troubleshooting.**
 
 ## Featured project: Active Directory home lab
 
 **A Windows domain built from scratch in VirtualBox.** A Windows Server 2022 domain controller, a Windows 11 client joined to the domain, users and groups, shared folders locked down by group, and Group Policy that maps drives automatically. I tested it by signing in as different users and documented every step with screenshots.
+
+| What I built | What I checked |
+|---|---|
+| Domain controller for `lab.local` with Active Directory and DNS (Windows Server 2022) | AD DS and DNS running in Server Manager; the Windows 11 client joined the domain and signed in as domain users |
+| An OU, three users and two groups (Sales and HR) | Group membership in Active Directory Users and Computers |
+| `Sales` and `HR` shared folders with share and NTFS permissions | Sam (Sales) opens Sales and is refused on HR; Alex (HR) is the reverse |
+| Group Policy drive maps | Sam gets `S:` only and Alex gets `H:` only |
+
+**Problems fixed along the way:** VM boot loops, IP and DNS settings, and a user who was missing from a group (group changes only apply after signing out and back in).  
+**Scope:** evaluation copies of Windows on a private lab network. DHCP is not part of this lab.
+
+**[Read the full write-up: setup steps, 41 screenshots, problems and fixes, and a helpdesk troubleshooting checklist](active-directory-home-lab/README.md)**
 
 ```mermaid
 flowchart LR
@@ -22,24 +38,19 @@ flowchart LR
     CL --- NET
 ```
 
-| What I built | What I checked |
-|---|---|
-| Domain controller for `lab.local` with Active Directory and DNS (Windows Server 2022) | AD DS and DNS running in Server Manager; the Windows 11 client joined the domain and signed in as domain users |
-| An OU, three users and two groups (Sales and HR) | Group membership in Active Directory Users and Computers |
-| `Sales` and `HR` shared folders with share and NTFS permissions | Sam (Sales) opens Sales and is refused on HR; Alex (HR) is the reverse |
-| Group Policy drive maps | Sam gets `S:` only and Alex gets `H:` only |
+<details>
+<summary><b>View evidence</b></summary>
 
-**Same user, two shares:** Sam (Sales) can open the Sales share but is refused on HR.
+**Same user, two shares:** Sam (Sales) can open the Sales share but is refused on HR.  
+![Sam opens the Sales share](active-directory-home-lab/32-sam-opens-sales-share.png)  
+![Sam is denied access to the HR share](active-directory-home-lab/34-sam-denied-hr-share.png)
 
-<img src="active-directory-home-lab/32-sam-opens-sales-share.png" width="560" alt="Sam opens the Sales share">
+**Group Policy:** the drive maps, and the drive each user ended up with.  
+![Drive maps for Sales and HR](active-directory-home-lab/38-gpo-drive-maps-sales-and-hr.png)  
+![Sam has the S: drive](active-directory-home-lab/41-sam-gets-s-drive.png)  
+![Alex has the H: drive](active-directory-home-lab/40-alex-gets-h-drive.png)
 
-<img src="active-directory-home-lab/34-sam-denied-hr-share.png" width="560" alt="Sam is denied access to the HR share">
-
-**Problems fixed along the way:** VM boot loops, IP and DNS settings, and a user who was missing from a group (group changes only apply after signing out and back in).
-
-**Scope:** evaluation copies of Windows on a private lab network. DHCP is not part of this lab.
-
-**[Read the full write-up: setup steps, 41 screenshots, problems and fixes, and a helpdesk troubleshooting checklist](active-directory-home-lab/README.md)**
+</details>
 
 ---
 
@@ -202,7 +213,3 @@ flowchart LR
 
 </details>
 
----
-
-## Next in the lab
-**DHCP on the domain controller**, with tickets such as "PC cannot get an IP address" and "cannot resolve a hostname". CompTIA A+ study is also in progress.
