@@ -2,27 +2,20 @@
 
 **1st line IT support / service desk portfolio** | South East London | Looking for 1st line roles in London
 
-**Currently:** IT Buddy volunteer (1st line support) at Bexley Library | CompTIA A+ in progress | Computer Science Foundation Year, 2:1 (University of East London)
-
-**Jump to:** [Featured project](#featured-project-active-directory-home-lab) | [Ticket summary](#helpdesk-tickets-at-a-glance) | [Skills](#skills-shown) | [Scenarios 1 to 6](#scenario-1-account-disabled-sarah-jenkins)
-
-A hands-on lab where I work through realistic helpdesk tickets from start to finish: investigate, fix, document and prove it with screenshots. Tools used: **Active Directory, Group Policy, Microsoft Entra ID, Jira Service Management, Azure networking, Windows Firewall and Windows 11 device troubleshooting.**
+A hands-on lab where I work through realistic helpdesk tickets from start to finish: investigate, fix, document and prove it with screenshots. Tools used: Active Directory, Group Policy, Microsoft Entra ID, Jira Service Management, Azure networking, Windows Firewall and Windows 11 device troubleshooting.
 
 ## Featured project: Active Directory home lab
 
-**A Windows domain built from scratch in VirtualBox.** A Windows Server 2022 domain controller, a Windows 11 client joined to the domain, users and groups, shared folders locked down by group, and Group Policy that maps drives automatically. I tested it by signing in as different users and documented every step with screenshots.
+I built a Windows domain from scratch in VirtualBox: a Windows Server 2022 domain controller, a Windows 11 client joined to it, users and groups, shared folders locked down by group, and Group Policy that maps drives automatically. I tested it by signing in as different users.
 
-| What I built | What I checked |
-|---|---|
-| Domain controller for `lab.local` with Active Directory and DNS (Windows Server 2022) | AD DS and DNS running in Server Manager; the Windows 11 client joined the domain and signed in as domain users |
-| An OU, three users and two groups (Sales and HR) | Group membership in Active Directory Users and Computers |
-| `Sales` and `HR` shared folders with share and NTFS permissions | Sam (Sales) opens Sales and is refused on HR; Alex (HR) is the reverse |
-| Group Policy drive maps | Sam gets `S:` only and Alex gets `H:` only |
+- Sam (Sales) can open the Sales share and is refused on HR. Alex (HR) is the reverse.
+- Group Policy gives Sam only the `S:` drive and Alex only the `H:` drive.
+- Fixed along the way: VM boot loops, IP and DNS settings, and a user missing from a group.
 
-**Problems fixed along the way:** VM boot loops, IP and DNS settings, and a user who was missing from a group (group changes only apply after signing out and back in).  
-**Scope:** evaluation copies of Windows on a private lab network. DHCP is not part of this lab.
+**[Read the full write-up](active-directory-home-lab/README.md)** with setup steps, 41 screenshots and a helpdesk troubleshooting checklist.
 
-**[Read the full write-up: setup steps, 41 screenshots, problems and fixes, and a helpdesk troubleshooting checklist](active-directory-home-lab/README.md)**
+<details>
+<summary><b>View network diagram and screenshots</b></summary>
 
 ```mermaid
 flowchart LR
@@ -38,9 +31,6 @@ flowchart LR
     CL --- NET
 ```
 
-<details>
-<summary><b>View evidence</b></summary>
-
 **Same user, two shares:** Sam (Sales) can open the Sales share but is refused on HR.  
 ![Sam opens the Sales share](active-directory-home-lab/32-sam-opens-sales-share.png)  
 ![Sam is denied access to the HR share](active-directory-home-lab/34-sam-denied-hr-share.png)
@@ -51,8 +41,6 @@ flowchart LR
 ![Alex has the H: drive](active-directory-home-lab/40-alex-gets-h-drive.png)
 
 </details>
-
----
 
 ## Helpdesk tickets at a glance
 
