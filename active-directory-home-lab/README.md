@@ -8,6 +8,10 @@ I built this to get hands-on practice with the things an IT helpdesk deals with 
 
 **Built:** 23 December 2026 | **Tools:** VirtualBox 7.2, Windows Server 2022 (evaluation), Windows 11 Enterprise (evaluation)
 
+**Result:** Sam (Sales) can open `\\DC01\Sales` and is refused on `\\DC01\HR`; Alex (HR) is the reverse. Group Policy maps `S:` or `H:` automatically by group. See [Part 4](#part-4-testing-access) and [Part 5](#part-5-group-policy).
+
+**Contents:** [Lab design](#lab-design) | [Part 1: Domain controller](#part-1-build-the-domain-controller) | [Part 2: Users, groups and shares](#part-2-users-groups-and-shares) | [Part 3: Windows 11 client](#part-3-windows-11-client-and-domain-join) | [Part 4: Testing access](#part-4-testing-access) | [Part 5: Group Policy](#part-5-group-policy) | [Problems and fixes](#problems-i-ran-into-and-how-i-fixed-them) | [Helpdesk checklist](#how-i-would-troubleshoot-this-as-a-helpdesk-ticket)
+
 ---
 
 ## What the lab covers
@@ -24,6 +28,20 @@ I built this to get hands-on practice with the things an IT helpdesk deals with 
 | Group Policy | Mapped drives automatically: `S:` for Sales, `H:` for HR |
 
 ## Lab design
+
+```mermaid
+flowchart LR
+    subgraph PC["Windows PC running VirtualBox"]
+        DC["DC01<br/>Domain controller for lab.local<br/>Windows Server 2022<br/>192.168.10.10"]
+        CL["WIN11-01<br/>Windows 11 client<br/>192.168.10.20"]
+        LAB(["labnet<br/>private internal network<br/>192.168.10.0/24"])
+        NET(["NAT<br/>internet access"])
+    end
+    DC --- LAB
+    CL --- LAB
+    DC --- NET
+    CL --- NET
+```
 
 | | DC01 (server) | WIN11-01 (client) |
 |---|---|---|
@@ -265,6 +283,21 @@ On the client I ran `gpupdate /force`, then signed out and back in. Drive maps a
 | Alex could not open `\\DC01\HR` | When I tested, Alex was not a member of the HR group | Re-added him to HR in Active Directory, then signed out and back in so the new group took effect |
 
 **Main lesson:** group membership is read when a user signs in, so adding someone to a group does not help until they sign out and in again.
+
+## How I would troubleshoot this as a helpdesk ticket
+
+This is the order I would check things in, based on what I ran into in this lab.
+
+**"I can't open the shared folder"**
+1. Is the user in the right group? (Active Directory Users and Computers > the group > Members)
+2. Does the share's permission list include the group? (folder Properties > Sharing > Advanced Sharing > Permissions)
+3. Does the folder's Security tab (NTFS) include the group? Both layers must allow access, and the stricter one wins.
+4. Has the user signed out and back in since being added to the group? Membership is only read at sign-in.
+5. Can the PC reach the server? Try `ping` to the server, and check the PC's DNS points at the domain controller.
+
+**"My mapped drive is missing"**
+1. Run `gpupdate /force`, then sign out and back in, because drive maps apply at login.
+2. Check the user is in the group the policy targets. `gpresult /r` lists the policies that were applied.
 
 ## Skills practised
 
