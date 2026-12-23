@@ -8,13 +8,7 @@ I built this to get hands-on practice with the things an IT helpdesk deals with 
 
 **Built:** 23 December 2026 | **Tools:** VirtualBox 7.2, Windows Server 2022 (evaluation), Windows 11 Enterprise (evaluation)
 
-**Skills shown:** Active Directory, DNS, Windows Server 2022, Group Policy, share and NTFS permissions, domain join, static IP addressing, virtual networking, troubleshooting
-
 **Result:** Sam (Sales) can open `\\DC01\Sales` and is refused on `\\DC01\HR`; Alex (HR) is the reverse. Group Policy maps `S:` or `H:` automatically by group. See [Part 4](#part-4-testing-access) and [Part 5](#part-5-group-policy).
-
-**Contents:** [Lab design](#lab-design) | [Part 1: Domain controller](#part-1-build-the-domain-controller) | [Part 2: Users, groups and shares](#part-2-users-groups-and-shares) | [Part 3: Windows 11 client](#part-3-windows-11-client-and-domain-join) | [Part 4: Testing access](#part-4-testing-access) | [Part 5: Group Policy](#part-5-group-policy) | [Problems and fixes](#problems-i-ran-into-and-how-i-fixed-them) | [Helpdesk checklist](#how-i-would-troubleshoot-this-as-a-helpdesk-ticket)
-
----
 
 ## What the lab covers
 
@@ -49,11 +43,10 @@ flowchart LR
 |---|---|---|
 | OS | Windows Server 2022 Standard (evaluation, Desktop Experience) | Windows 11 Enterprise (evaluation) |
 | Resources | 4 GB RAM, 2 CPUs, 50 GB disk | 4 GB RAM, 2 CPUs, 64 GB disk |
-| Lab network (`labnet`) | `192.168.10.10/24`, DNS `192.168.10.10` | `192.168.10.20/24`, DNS `192.168.10.10` |
+| Lab network (`labnet`, private to the two VMs) | `192.168.10.10/24`, DNS `192.168.10.10` | `192.168.10.20/24`, DNS `192.168.10.10` |
 | Internet | Second adapter on NAT | Second adapter on NAT |
 
 - **Domain:** `lab.local` (NetBIOS name `LAB`)
-- **Network:** each VM has two adapters. Adapter 1 is a VirtualBox Internal Network called `labnet`, which only the two VMs can see. Adapter 2 is NAT for internet access.
 - **Why DNS points at DC01:** domain computers find the domain controller through DNS, so the client's DNS server must be the DC.
 
 **Users and groups**
@@ -65,8 +58,6 @@ flowchart LR
 | Alex Hunter | HR | `\\DC01\HR` |
 
 Key screenshots are shown below. Routine ones (installers, VM settings) are in the collapsible "More screenshots" sections.
-
----
 
 ## Part 1: Build the domain controller
 
@@ -134,8 +125,6 @@ Key screenshots are shown below. Routine ones (installers, VM settings) are in t
 
 </details>
 
----
-
 ## Part 2: Users, groups and shares
 
 **5. Create an OU, users and groups** in Active Directory Users and Computers: the `Staff` OU, users Priya Shah, Sam Taylor and Alex Hunter, and groups `Sales` (Priya, Sam) and `HR` (Alex).
@@ -182,8 +171,6 @@ Key screenshots are shown below. Routine ones (installers, VM settings) are in t
 
 <img src="24-dc01-hr-folder-ntfs-security.png" width="620" alt="HR NTFS permissions">
 
----
-
 ## Part 3: Windows 11 client and domain join
 
 **8. Create the Windows 11 VM** (`WIN11-01`) with the same two adapters: Adapter 1 on `labnet` and Adapter 2 on NAT. Then install Windows 11 Enterprise (evaluation).
@@ -220,8 +207,6 @@ Key screenshots are shown below. Routine ones (installers, VM settings) are in t
 
 <img src="31-win11-01-welcome-to-lab-local-domain.png" width="620" alt="Welcome to the lab.local domain">
 
----
-
 ## Part 4: Testing access
 
 I signed in to the client as a Sales user and an HR user, and tried both shares each time.
@@ -240,8 +225,6 @@ I signed in to the client as a Sales user and an HR user, and tried both shares 
 <img src="35-alex-creates-file-in-hr.png" width="620" alt="Alex creates a file in HR">
 
 <img src="36-alex-denied-sales-share.png" width="620" alt="Alex is denied access to Sales">
-
----
 
 ## Part 5: Group Policy
 
@@ -269,8 +252,6 @@ On the client I ran `gpupdate /force`, then signed out and back in. Drive maps a
 <img src="39-win11-01-gpupdate-success.png" width="620" alt="gpupdate completed successfully">
 
 </details>
-
----
 
 ## Problems I ran into and how I fixed them
 
