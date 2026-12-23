@@ -20,6 +20,7 @@ A hands-on lab where I work through realistic helpdesk tickets from start to fin
 | Area | What I did |
 |------|-----------|
 | Active Directory | Enabled disabled accounts and reset passwords (Scenarios 1 to 3) |
+| Windows Server | Built a domain controller with DNS, joined a Windows 11 client to the domain, set up shared folders with share and NTFS permissions, and mapped drives with Group Policy ([Active Directory home lab](active-directory-home-lab/README.md)) |
 | Microsoft Entra ID | Created users and a group, did an admin password reset, checked the audit log (Scenario 6) |
 | Ticketing | Handled tickets in Jira Service Management: customer replies, internal notes, resolving tickets (Scenarios 1 to 3 and 5) |
 | Azure networking | Virtual networks, IP address ranges, the VNet peering overlap error, VM deployment (Scenario 4) |
@@ -164,5 +165,8 @@ A hands-on lab where I work through realistic helpdesk tickets from start to fin
 
 ---
 
+## Active Directory home lab
+**Done:** a Windows Server 2022 domain controller with DNS, a Windows 11 client joined to the domain, users and groups, shared folders with share and NTFS permissions, and Group Policy drive maps, all built in VirtualBox. [Read the write-up with screenshots](active-directory-home-lab/README.md).
+
 ## Next in the lab
-**Windows Server lab in VirtualBox:** a domain controller with DHCP and DNS, and a Windows 11 client joined to the domain, with tickets such as "PC cannot get an IP address" and "cannot resolve a hostname". CompTIA A+ study is also in progress.
+**DHCP on the domain controller**, with tickets such as "PC cannot get an IP address" and "cannot resolve a hostname". CompTIA A+ study is also in progress.
