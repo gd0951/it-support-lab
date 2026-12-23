@@ -290,3 +290,4 @@ Active Directory, DNS, static IP addressing, Windows Server administration, user
 
 - Both operating systems are Microsoft evaluation versions, used for learning only.
 - Passwords are not shown in the screenshots. The lab accounts exist only inside the lab network.
+- Scope: DHCP was not part of this lab. Both VMs use fixed IP addresses on the private network.
