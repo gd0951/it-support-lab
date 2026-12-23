@@ -8,6 +8,8 @@ I built this to get hands-on practice with the things an IT helpdesk deals with 
 
 **Built:** 23 December 2026 | **Tools:** VirtualBox 7.2, Windows Server 2022 (evaluation), Windows 11 Enterprise (evaluation)
 
+**Skills shown:** Active Directory, DNS, Windows Server 2022, Group Policy, share and NTFS permissions, domain join, static IP addressing, virtual networking, troubleshooting
+
 **Result:** Sam (Sales) can open `\\DC01\Sales` and is refused on `\\DC01\HR`; Alex (HR) is the reverse. Group Policy maps `S:` or `H:` automatically by group. See [Part 4](#part-4-testing-access) and [Part 5](#part-5-group-policy).
 
 **Contents:** [Lab design](#lab-design) | [Part 1: Domain controller](#part-1-build-the-domain-controller) | [Part 2: Users, groups and shares](#part-2-users-groups-and-shares) | [Part 3: Windows 11 client](#part-3-windows-11-client-and-domain-join) | [Part 4: Testing access](#part-4-testing-access) | [Part 5: Group Policy](#part-5-group-policy) | [Problems and fixes](#problems-i-ran-into-and-how-i-fixed-them) | [Helpdesk checklist](#how-i-would-troubleshoot-this-as-a-helpdesk-ticket)
