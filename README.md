@@ -42,6 +42,12 @@ flowchart LR
 
 </details>
 
+## Independent ticket challenge
+
+Two unseen helpdesk tickets, raised in Jira and solved on my own in the lab with no hints: a new starter account (about 8 minutes) and a missing S: drive (about 6 minutes).
+
+**[Read the write-up](independent-ticket-challenge/README.md)**
+
 ## Helpdesk tickets at a glance
 
 | # | Ticket | Tools | Result |
